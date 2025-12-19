@@ -18,7 +18,20 @@ app.get('/', (req, res) => {
 app.get('/user/random', async (req, res, next) => {
     try {
         const userData = await apiService.getRandomUser(); 
-        res.render('random-user', { user: userData });
+
+        const userCountryInfo = await apiService.getCountryInfoByName(userData.country);
+
+        const rateData = await apiService.getExchangeRates(userCountryInfo.currency);
+        const currencyRates = {
+          USD: rateData.conversion_rates?.USD || "N/A",
+          KZT: rateData.conversion_rates?.KZT || "N/A"
+        };
+        userCountryInfo.exchangeRates = currencyRates;
+        const fullUserData = {
+            ...userData,
+            countryInfo: userCountryInfo,
+        };
+        res.render('random-user', { user: fullUserData });
     } catch (error) {
         next(error);
     }

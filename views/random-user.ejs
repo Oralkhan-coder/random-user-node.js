@@ -1,24 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Random User</title>
     <style>
-        body { font-family: Arial; display: flex; justify-content: center; margin-top: 50px; }
-        .card { background: #f0f0f0; padding: 20px; border-radius: 10px; text-align: center; }
-        img { border-radius: 50%; width: 150px; height: 150px; margin-bottom: 15px; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        img.profile {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 15px;
+        }
+
+        img.flag {
+            width: 60px;
+            margin-top: 10px;
+        }
+
+        h2,
+        h3 {
+            text-align: center;
+        }
+
+        p {
+            margin: 6px 0;
+        }
     </style>
 </head>
+
 <body>
+
     <div class="card">
-        <img src="<%= user.profilePicture %>" alt="<%= user.firstName %>">
-        <h2><%= user.firstName %> <%= user.lastName %></h2>
-        <p><strong>Gender:</strong> <%= user.gender %></p>
-        <p><strong>Age:</strong> <%= user.age %></p>
-        <p><strong>Date of Birth:</strong> <%= new Date(user.dateOfBirth).toLocaleDateString() %></p>
-        <p><strong>City:</strong> <%= user.city %></p>
-        <p><strong>Country:</strong> <%= user.country %></p>
-        <p><strong>Full Address:</strong> <%= user.fullAddress %></p>
+        <img class="profile" src="<%= user.profilePicture %>" alt="Profile">
+
+        <h2>
+            <%= user.firstName %>
+                <%= user.lastName %>
+        </h2>
+
+        <p><strong>Gender:</strong>
+            <%= user.gender %>
+        </p>
+        <p><strong>Age:</strong>
+            <%= user.age %>
+        </p>
+        <p><strong>Date of Birth:</strong>
+            <%= new Date(user.dateOfBirth).toLocaleDateString() %>
+        </p>
+        <p><strong>City:</strong>
+            <%= user.city %>
+        </p>
+        <p><strong>Country:</strong>
+            <%= user.country %>
+        </p>
+        <p><strong>Address:</strong>
+            <%= user.fullAddress %>
+        </p>
+
+        <hr>
+
+        <h3>Country Information</h3>
+
+        <p><strong>Country:</strong>
+            <%= user.countryInfo.countryName %>
+        </p>
+        <p><strong>Capital:</strong>
+            <%= user.countryInfo.capital %>
+        </p>
+
+        <p><strong>Official Languages:</strong>
+            <%= Array.isArray(user.countryInfo.languages) && user.countryInfo.languages.length ?
+                user.countryInfo.languages.join(', ')
+        : user.countryInfo.languages || ' N/A' %>
+        </p>
+
+
+        <p><strong>Currency:</strong>
+            <%= user.countryInfo.currency %>
+        </p>
+
+        <% if (user.countryInfo.flag) { %>
+            <img src="<%= user.countryInfo.flag %>" alt="National Flag" width="80">
+            <% } %>
+
     </div>
+
 </body>
+
 </html>
