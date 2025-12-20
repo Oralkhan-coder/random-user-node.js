@@ -4,50 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Random User</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            padding: 40px;
-        }
-
-        .card {
-            background: #fff;
-            padding: 25px;
-            border-radius: 12px;
-            width: 400px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        img.profile {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            display: block;
-            margin: 0 auto 15px;
-        }
-
-        img.flag {
-            width: 60px;
-            margin-top: 10px;
-        }
-
-        h2,
-        h3 {
-            text-align: center;
-        }
-
-        p {
-            margin: 6px 0;
-        }
-    </style>
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
 
-    <div class="card">
+    <div class="container profile-content">
         <img class="profile" src="<%= user.profilePicture %>" alt="Profile">
 
         <h2>
@@ -74,7 +36,7 @@
             <%= user.fullAddress %>
         </p>
 
-        <hr>
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid rgba(0,0,0,0.1);">
 
         <h3>Country Information</h3>
 
@@ -95,11 +57,51 @@
         <p><strong>Currency:</strong>
             <%= user.countryInfo.currency %>
         </p>
-
-        <% if (user.countryInfo.flag) { %>
-            <img src="<%= user.countryInfo.flag %>" alt="National Flag" width="80">
+        <% if (user.countryInfo.exchangeRates && user.countryInfo.exchangeRates.USD !=='N/A' ) { %>
+            <p><strong>Exchange Rates:</strong>
+                1 <%= user.countryInfo.currency %> = <%= user.countryInfo.exchangeRates.USD %> USD,
+                        1 <%= user.countryInfo.currency %> = <%= user.countryInfo.exchangeRates.KZT %> KZT
+            </p>
             <% } %>
 
+                <% if (user.countryInfo.flag) { %>
+                    <div style="text-align: center;">
+                        <img class="flag" src="<%= user.countryInfo.flag %>" alt="National Flag">
+                    </div>
+                    <% } %>
+
+                        <% if (user.news && user.news.length> 0) { %>
+                            <div class="news-section">
+                                <h3>Latest News in <%= user.country %>
+                                </h3>
+                                <div class="news-grid">
+                                    <% user.news.forEach(article=> { %>
+                                        <div class="news-card">
+                                            <% if (article.image) { %>
+                                                <img src="<%= article.image %>" alt="<%= article.title %>"
+                                                    class="news-image">
+                                                <% } %>
+                                                    <div class="news-content">
+                                                        <h4 class="news-title">
+                                                            <%= article.title %>
+                                                        </h4>
+                                                        <p class="news-description">
+                                                            <%= article.description ? article.description.substring(0,
+                                                                100) + '...' : 'No description available.' %>
+                                                        </p>
+                                                        <a href="<%= article.url %>" target="_blank"
+                                                            class="news-link">Read more
+                                                            →</a>
+                                                    </div>
+                                        </div>
+                                        <% }); %>
+                                </div>
+                            </div>
+                            <% } %>
+
+                                <a href="/" class="btn-home"
+                                    style="display: block; text-align: center; margin-top: 20px;">Go
+                                    Back</a>
     </div>
 
 </body>
